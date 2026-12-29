@@ -80,7 +80,6 @@
 
     input[type="text"],
     input[type="tel"],
-    input[type="email"],
     input[type="datetime-local"],
     select,
     textarea {
@@ -147,17 +146,7 @@
       <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
         <div class="max-w-7xl mx-auto px-6">
           <div class="flex justify-between items-center h-16">
-            <a class="flex items-center space-x-2" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="24"
-                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles w-8 h-8 text-white">
-                <path
-                  d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z">
-                </path>
-                <path d="M20 3v4"></path>
-                <path d="M22 5h-4"></path>
-                <path d="M4 17v2"></path>
-                <path d="M5 18H3"></path>
-              </svg>
+            <a class="flex items-center space-x-2" href="index.html">
               <span class="text-2xl font-bold text-white">Lorisha Hair Studio</span></a>
             <div class="hidden md:flex items-center">
               <a class="font-medium transition-colors duration-200 hover:text-amber-600 text-white" href="index.html">Home</a><a
@@ -216,9 +205,6 @@
           <label for="tel">Phone Number *</label>
           <input type="tel" id="tel" name="telephone" required />
 
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" />
-
           <label for="services">Select Service(s) * <br />
             (If on PC, <br />
             please hold ctrl or cmd to have multiple selections)</label>
@@ -244,13 +230,13 @@
 
           <div class="checkbox-group">
             <input type="checkbox" id="consent" name="consent" required />
-            <label style="display: inline;" for="consent">I consent to have this website store the above information to
-              respond to my appointment.</label>
+            <label style="display: inline;" for="consent">I agree to share these appointment details with Lorisha Hair
+              Studio via WhatsApp.</label>
           </div>
 
           <div class="confirmation">
-            Please confirm that all details above are correct. This information will
-            be used to contact you regarding your appointment. <br>
+            Please confirm that all details above are correct. Your booking details will be prepared in WhatsApp for
+            you to review and send. <br>
             For further enquiries please contact us <a href="about.html#contact-info"
               style="color: blue; text-decoration: underline;">here</a>.
           </div>
@@ -428,6 +414,27 @@
         e.preventDefault();
         return;
       }
+
+      const clientName = [
+        document.getElementById("firstName").value.trim(),
+        document.getElementById("lastName").value.trim()
+      ].filter(Boolean).join(" ");
+      const selectedServices = Array.from(document.getElementById("services").selectedOptions)
+        .map((option) => option.textContent.trim())
+        .join(", ");
+      const message = [
+        "Hello Lorisha Hair Studio, I would like to book an appointment.",
+        "",
+        `Name: ${clientName}`,
+        `Phone: ${document.getElementById("tel").value.trim()}`,
+        `Service category: ${selectedServices}`,
+        `Requested service: ${document.getElementById("service-to-offer").value.trim()}`,
+        `Preferred date and time: ${selected.toLocaleString()}`,
+        `Special request: ${document.getElementById("message").value.trim() || "None"}`
+      ].join("\n");
+
+      e.preventDefault();
+      window.location.href = `https://wa.me/254710209273?text=${encodeURIComponent(message)}`;
     });
   </script>
 
